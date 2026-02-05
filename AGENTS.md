@@ -2,22 +2,31 @@
 
 ## Project Overview
 
-This is a **TypeScript Node.js boilerplate** built with the **Hook App framework** (@hook-app). The project demonstrates modern development practices with a modular, extensible architecture using WordPress-style hooks for building scalable applications.
+This is a **full-stack TypeScript boilerplate** built with the **Hook App framework** (@hook-app) backend and a **React** frontend. The project demonstrates modern development practices with a modular, extensible architecture.
 
 **Key Characteristics:**
+- Full-stack: Hook App backend + React frontend
 - TypeScript 5.9+ with strict mode enabled
 - ES modules (type: "module")
-- Hook App framework for modular architecture
-- Modern tooling: Biome, Vitest, Husky
-- Zero runtime dependencies except Hook App
+- Backend: Hook App framework with Fastify API server
+- Frontend: React 19, Vite, TanStack Router, TanStack Query, Zustand, Shadcn UI
+- Modern tooling: Biome, Vitest, Husky, Tailwind CSS
 
 ## Technology Stack
 
-### Core Framework
+### Backend
 - **@hook-app** (v1.0.4) - Dynamic framework with hooks system for building modular Node.js applications
-  - Provides lifecycle hooks, services, and features architecture
-  - Enables traceable, debuggable, and extensible applications
-  - WordPress-style hooks pattern for Node.js
+- **Fastify** (v5.x) - Fast web framework for the API server
+- **@fastify/cors** - CORS support for frontend communication
+
+### Frontend
+- **React** (v19.x) - UI library
+- **Vite** (v6.x) - Build tool and dev server
+- **TanStack Router** (v1.x) - Type-safe file-based routing
+- **TanStack Query** (v5.x) - Server state management and data fetching
+- **Zustand** (v5.x) - Lightweight client state management
+- **Shadcn UI** - Component library built on Tailwind CSS
+- **Tailwind CSS** (v4.x) - Utility-first CSS framework
 
 ### Development Tools
 - **TypeScript** (v5.9+) - Strict mode enabled
@@ -32,6 +41,7 @@ This is a **TypeScript Node.js boilerplate** built with the **Hook App framework
 
 ### Build & Quality Tools
 - TypeScript compiler for production builds
+- Vite for frontend builds
 - Biome for code formatting and linting
 - Pre-commit hooks: type checking, linting, testing, secret scanning
 
@@ -269,77 +279,96 @@ const client = getContext<RedisClient>('cache.client');
 
 ```
 ai-friendly-boilerplate/
-├── src/
-│   ├── features/           # Application features
-│   │   └── feature-example/
-│   │       └── index.ts    # Feature implementation
-│   ├── services/           # Infrastructure services (future)
-│   └── index.ts           # Main app entry point
-├── test/                   # Test files (mirrors src structure)
-├── dist/                   # Build output (generated)
-├── docs/
-│   └── ai/                # AI agent documentation
-│       ├── hook-app-guide.md
-│       ├── coding-standards.md
-│       ├── testing-guide.md
-│       ├── architecture.md
-│       └── common-tasks.md
-├── .husky/                # Git hooks
-├── .github/
-│   ├── workflows/         # CI/CD pipelines
-├── AGENTS.md             # This file (AI agent instructions)
-├── .cursorrules          # Cursor IDE configuration
-├── opencode.json         # OpenCode configuration
-├── package.json          # Project dependencies and scripts
-├── tsconfig.json         # TypeScript configuration
-└── biome.json           # Biome linter/formatter config
+├── src/                         # Backend (Hook App + Fastify)
+│   ├── features/                # Application features
+│   │   ├── feature-example/     # Hook App example feature
+│   │   └── feature-api-example/ # REST API example feature
+│   ├── services/
+│   │   └── fastify/             # Fastify HTTP server service
+│   └── index.ts                 # Backend entry point
+├── frontend/                    # Frontend (React + Vite)
+│   ├── src/
+│   │   ├── api/                 # API client (typed fetch)
+│   │   ├── components/ui/       # Shadcn UI components
+│   │   ├── lib/                 # Utilities (cn helper)
+│   │   ├── routes/              # TanStack Router file-based routes
+│   │   ├── store/               # Zustand state stores
+│   │   ├── main.tsx             # Frontend entry point
+│   │   └── app.css              # Global styles + Tailwind
+│   ├── package.json             # Frontend dependencies
+│   ├── vite.config.ts           # Vite + plugins config
+│   ├── biome.json               # Frontend Biome config
+│   └── components.json          # Shadcn UI config
+├── docs/ai/                     # AI agent documentation
+│   ├── hook-app-guide.md
+│   ├── coding-standards.md
+│   ├── testing-guide.md
+│   ├── architecture.md
+│   ├── common-tasks.md
+│   ├── frontend-guide.md        # Frontend patterns and setup
+│   └── api-guide.md             # API integration patterns
+├── AGENTS.md                    # This file
+├── package.json                 # Backend dependencies + frontend scripts
+├── tsconfig.json                # Backend TypeScript config
+└── biome.json                   # Backend Biome config
 ```
 
 ### Key Files
 
-- **src/index.ts** - Main entry point that initializes Hook App
-- **src/features/** - All application features (business logic)
-- **src/services/** - Infrastructure services (databases, APIs, etc.)
-- **package.json** - Scripts: dev, build, test, lint, type-check
-- **tsconfig.json** - TypeScript strict mode configuration
-- **biome.json** - Code quality rules
-- **.husky/** - Pre-commit hooks (type check, lint, test, secrets)
+**Backend:**
+- **src/index.ts** - Main entry point that initializes Hook App with Fastify service
+- **src/services/fastify/** - Fastify HTTP server as a Hook App service
+- **src/features/feature-api-example/** - Example REST API endpoints
+- **package.json** - Backend deps + `frontend:*` scripts
+
+**Frontend:**
+- **frontend/src/main.tsx** - React app entry with providers (QueryClient, Router)
+- **frontend/src/routes/** - File-based routes (TanStack Router)
+- **frontend/src/api/client.ts** - Typed API client for backend calls
+- **frontend/src/store/app-store.ts** - Zustand global state
+- **frontend/src/components/ui/** - Shadcn UI components
 
 ## Common Tasks
 
 ### Development
 
 ```bash
-# Start development mode with hot reload
+# Start backend (Fastify + Hook App on port 3000)
 pnpm dev
 
-# Run TypeScript type checking
+# Start frontend (Vite dev server on port 5173)
+pnpm frontend:dev
+
+# Run backend TypeScript type checking
 pnpm type-check
+
+# Run frontend TypeScript type checking
+pnpm frontend:type-check
 
 # Run tests in watch mode
 pnpm test:watch
 
-# Run linter
+# Run linter (backend)
 pnpm lint
 
-# Auto-fix linting issues
-pnpm lint:fix
-
-# Format code
-pnpm format
+# Run linter (frontend)
+pnpm frontend:lint
 ```
 
 ### Building
 
 ```bash
-# Build for production
+# Build backend for production
 pnpm build
 
-# Run built application
-pnpm start
+# Build frontend for production
+pnpm frontend:build
 
-# Run all checks (type check + test + lint)
+# Run all backend checks (type check + test + lint)
 pnpm check
+
+# Run all frontend checks
+pnpm frontend:check
 ```
 
 ### Testing
@@ -404,15 +433,18 @@ Use conventional commit format:
 
 ## CI/CD Pipeline
 
-GitHub Actions runs on every push:
+GitHub Actions runs two parallel jobs on every push:
 
-1. Checkout code
-2. Setup Node.js and pnpm
-3. Install dependencies
-4. Run type checking
-5. Run linting
-6. Run tests
-7. Build project
+**Backend CI:**
+1. Install backend dependencies
+2. Type check, lint, format check
+3. Run tests
+4. Build backend
+
+**Frontend CI:**
+1. Install frontend dependencies
+2. Type check, lint, format check
+3. Build frontend
 
 All steps must pass for PR approval.
 
@@ -425,6 +457,8 @@ For detailed guides, see the `docs/ai/` directory:
 - **testing-guide.md** - Vitest setup, test patterns, mocking, and coverage
 - **architecture.md** - Project structure, module organization, and design decisions
 - **common-tasks.md** - Step-by-step guides for frequent operations
+- **frontend-guide.md** - React frontend patterns, routing, state, and components
+- **api-guide.md** - Backend/frontend API integration and Fastify setup
 
 ## Important Reminders for AI Agents
 
@@ -434,13 +468,19 @@ For detailed guides, see the `docs/ai/` directory:
 4. **Test your changes** - Write tests for new features
 5. **Follow patterns** - Use the standard feature/service structure shown above
 6. **Pre-commit hooks will validate** - Code must pass all checks to commit
-7. **ES modules** - Use `.js` in import paths even for `.ts` files
+7. **ES modules** - Use `.js` in import paths even for backend `.ts` files
 8. **No outdated packages** - Always check for latest versions
 9. **Biome, not ESLint/Prettier** - Use Biome commands for linting and formatting
 10. **Features are parallel, services are infrastructure** - Organize code accordingly
+11. **Backend and frontend are separate** - Backend in `src/`, frontend in `frontend/`
+12. **API routes in features** - Register Fastify routes in `$INIT_FEATURE` using context
+13. **Server state in TanStack Query** - Never store API data in Zustand
+14. **Client state in Zustand** - UI toggles, filters, selections only
+15. **File-based routing** - Add routes by creating files in `frontend/src/routes/`
 
 ## Questions or Issues?
 
 - Check Hook App documentation: https://github.com/hook-app
-- Review example feature: `src/features/feature-example/index.ts`
+- Review backend example: `src/features/feature-api-example/index.ts`
+- Review frontend example: `frontend/src/routes/items.tsx`
 - See detailed guides in `docs/ai/` directory

@@ -9,7 +9,11 @@
 - [x] Setup docs properly.
 
 
+- [x] Setup React as frontend (Vite, TanStack Router, TanStack Query, Zustand, Shadcn UI, Tailwind CSS)
+- [x] Setup Fastify as API server via Hook App service
+- [x] Create example API feature with CRUD endpoints
+- [x] Setup frontend AI-friendly documentation
+
 Later
 
-- [ ] Setup React as frontend
 - [ ] Include Dockerfile for docker builds

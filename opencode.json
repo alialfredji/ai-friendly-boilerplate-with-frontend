@@ -6,6 +6,8 @@
     "docs/ai/coding-standards.md",
     "docs/ai/testing-guide.md",
     "docs/ai/architecture.md",
-    "docs/ai/common-tasks.md"
+    "docs/ai/common-tasks.md",
+    "docs/ai/frontend-guide.md",
+    "docs/ai/api-guide.md"
   ]
 }

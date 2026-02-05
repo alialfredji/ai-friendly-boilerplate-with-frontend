@@ -21,7 +21,17 @@
     "format": "biome format --write .",
     "format:check": "biome format .",
     "check": "pnpm type-check && pnpm test && biome check .",
-    "prepare": "husky"
+    "prepare": "husky",
+    "frontend:install": "pnpm --prefix frontend install",
+    "frontend:dev": "pnpm --prefix frontend dev",
+    "frontend:build": "pnpm --prefix frontend build",
+    "frontend:preview": "pnpm --prefix frontend preview",
+    "frontend:type-check": "pnpm --prefix frontend type-check",
+    "frontend:lint": "pnpm --prefix frontend lint",
+    "frontend:lint:fix": "pnpm --prefix frontend lint:fix",
+    "frontend:format": "pnpm --prefix frontend format",
+    "frontend:format:check": "pnpm --prefix frontend format:check",
+    "frontend:check": "pnpm --prefix frontend check"
   },
   "lint-staged": {
     "*.{ts,tsx,mts,cts,js,jsx,json,jsonc}": [
@@ -50,6 +60,8 @@
     "vitest": "^4.0.18"
   },
   "dependencies": {
+    "@fastify/cors": "^11.2.0",
+    "fastify": "^5.7.4",
     "hook-app": "^1.0.0"
   }
 }

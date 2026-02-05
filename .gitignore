@@ -34,3 +34,6 @@ coverage
 # Vitest
 .vitest
 
+# Frontend generated files
+frontend/src/routeTree.gen.ts
+

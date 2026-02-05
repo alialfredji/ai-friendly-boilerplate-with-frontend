@@ -1,0 +1,32 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.3.12/schema.json",
+  "extends": ["../biome.json"],
+  "vcs": { "enabled": false },
+  "css": {
+    "parser": {
+      "cssModules": false,
+      "tailwindDirectives": true
+    }
+  },
+  "files": { "includes": ["**", "!!**/dist", "!!**/node_modules"] },
+  "formatter": {
+    "includes": [
+      "**",
+      "!**/dist",
+      "!**/node_modules",
+      "!**/pnpm-lock.yaml",
+      "!**/*.log",
+      "!**/routeTree.gen.ts"
+    ]
+  },
+  "linter": {
+    "includes": [
+      "**",
+      "!dist/",
+      "!node_modules/",
+      "!*.config.js",
+      "!*.config.mjs",
+      "!**/routeTree.gen.ts"
+    ]
+  }
+}
